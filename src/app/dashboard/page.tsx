@@ -36,7 +36,7 @@ export default function Dashboard(){
    if(!name){setMessage("Nama lengkap wajib diisi.");return}
    const slug=profile?.slug||name.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||user.id;
    const payload={id:user.id,slug,full_name:name,headline:form.headline.trim()||null,location:form.location.trim()||null,bio:form.bio.trim()||null,skills:form.skills.split(",").map(x=>x.trim()).filter(Boolean),website_url:form.website_url.trim()||null,linkedin_url:form.linkedin_url.trim()||null,avatar_url:form.avatar_url.trim()||null,years_experience:form.years_experience?Number(form.years_experience):null};
-   const {data,error}=await supabase.from("profiles").upsert(payload,{onConflict:"id"}).select("id,slug,full_name,headline,bio,location,skills,status,is_available,website_url,linkedin_url,years_experience").single();
+   const {data,error}=await supabase.from("profiles").upsert(payload,{onConflict:"id"}).select("id,slug,full_name,headline,bio,location,skills,status,is_available,website_url,linkedin_url,avatar_url,years_experience").single();
    if(error){setMessage("Profil belum tersimpan: "+error.message);return}
    setProfile(data as Profile);
    setForm({full_name:data.full_name||"",headline:data.headline||"",location:data.location||"",bio:data.bio||"",skills:(data.skills||[]).join(", "),website_url:data.website_url||"",linkedin_url:data.linkedin_url||"",avatar_url:data.avatar_url||"",years_experience:data.years_experience?.toString()||""});
