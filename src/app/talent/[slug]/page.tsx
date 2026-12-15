@@ -1,3 +1,4 @@
+import {MemberProfileAction} from "@/components/member-nav";
 "use client";
 import Link from "next/link";
 import {useEffect,useMemo,useState} from "react";
@@ -33,7 +34,7 @@ export default function Profile(){
   <section className="wrap profile-hero">
    <div className="profile-photo">{p.avatar_url?<img src={p.avatar_url} alt={p.full_name}/>:<div className="profile-photo-placeholder">{p.full_name.slice(0,1).toUpperCase()}</div>}</div>
    <div className="profile-intro"><div className="profile-status"><span>✓</span> {p.is_available?"Independent Talent":"Talent Profile"}</div><h1>{p.full_name}</h1><h2>{p.headline||"Independent Professional"}</h2><div className="profile-meta">{p.location&&<span>⌖ {p.location}</span>}{p.years_experience!==null&&<span>◷ {p.years_experience} tahun pengalaman</span>}</div><div className="profile-tags">{(p.skills||[]).map(s=><span className="pill" key={s}>{s}</span>)}</div><p className="profile-short-bio">{p.bio}</p></div>
-   <aside className="profile-action"><a className="btn profile-inquiry-btn" href="#inquiry">✉ Kirim Inquiry</a><div className="profile-action-note"><b>{p.is_available?"Terbuka untuk peluang":"Profil Profesional"}</b><p>{p.is_available?"Hubungi talent ini untuk membicarakan kebutuhan proyek.":"Kirim inquiry untuk menanyakan ketersediaan."}</p>{p.website_url&&<a href={p.website_url} target="_blank" rel="noreferrer">Website ↗</a>}{p.linkedin_url&&<a href={p.linkedin_url} target="_blank" rel="noreferrer">LinkedIn ↗</a>}</div></aside>
+   <aside className="profile-action"><a className="btn profile-inquiry-btn" href="#inquiry">✉ Kirim Inquiry</a><MemberProfileAction profileId={p.id} slug={p.slug}/><div className="profile-action-note"><b>{p.is_available?"Terbuka untuk peluang":"Profil Profesional"}</b><p>{p.is_available?"Hubungi talent ini untuk membicarakan kebutuhan proyek.":"Kirim inquiry untuk menanyakan ketersediaan."}</p>{p.website_url&&<a href={p.website_url} target="_blank" rel="noreferrer">Website ↗</a>}{p.linkedin_url&&<a href={p.linkedin_url} target="_blank" rel="noreferrer">LinkedIn ↗</a>}</div></aside>
   </section>
   <nav className="wrap profile-tabs"><a href="#about">Tentang</a><a href="#portfolio">Portfolio ({works.length})</a><a href="#services">Layanan & Tarif</a><a href="#inquiry">Kirim Inquiry</a></nav>
   <div className="wrap profile-body">
