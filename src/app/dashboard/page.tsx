@@ -25,9 +25,25 @@ export default function Dashboard(){
  async function loadPortfolio(uid:string){if(!supabase)return;const {data}=await supabase.from("portfolio_items").select("id,title,description,project_url,cover_image_url,role,skills,is_published").eq("profile_id",uid).order("sort_order");setPortfolio((data||[]) as Portfolio[])}
  async function loadServices(uid:string){if(!supabase)return;const [{data:s},{data:r}]=await Promise.all([supabase.from("services").select("id,title,description,delivery_type,is_active").eq("profile_id",uid).order("created_at"),supabase.from("rate_cards").select("id,service_id,label,amount,currency,billing_unit,notes,is_public").eq("profile_id",uid).order("created_at")]);setServices((s||[]) as Service[]);setRates((r||[]) as Rate[])}
  async function loadInquiries(uid:string){if(!supabase)return;const {data}=await supabase.from("inquiries").select("id,sender_name,sender_email,company_name,subject,message,status,created_at").eq("profile_id",uid).order("created_at",{ascending:false});setInquiries((data||[]) as Inquiry[])}
- async function saveProfile(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!supabase)return;setBusy(true);setMessage("");const {data:{user}}=await supabase.auth.getUser();if(!user)return;const name=form.full_name.trim();const slug=profile?.slug||name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||user.id;
- const payload={id:user.id,slug,full_name:name,headline:form.headline.trim()||null,location:form.location.trim()||null,bio:form.bio.trim()||null,skills:form.skills.split(",").map(x=>x.trim()).filter(Boolean),website_url:form.website_url.trim()||null,linkedin_url:form.linkedin_url.trim()||null,years_experience:form.years_experience?Number(form.years_experience):null};
- const {data,error}=await supabase.from("profiles").upsert(payload,{onConflict:"id"}).select("id,slug,full_name,headline,bio,location,skills,status,is_available,website_url,linkedin_url,years_experience").single();setBusy(false);if(error){setMessage("Gagal menyimpan: "+error.message);return}setProfile(data as Profile);setMessage("Profil berhasil disimpan. Status: "+data.status)}
+ async function saveProfile(e:React.FormEvent<HTMLFormElement>){
+  e.preventDefault();
+  if(!supabase){setMessage("Koneksi database belum tersedia. Muat ulang halaman dan coba lagi.");return}
+  setBusy(true);setMessage("Menyimpan profil...");
+  try{
+   const {data:{user},error:authError}=await supabase.auth.getUser();
+   if(authError||!user){setMessage("Sesi login tidak ditemukan. Silakan login ulang.");router.replace("/login");return}
+   const name=form.full_name.trim();
+   if(!name){setMessage("Nama lengkap wajib diisi.");return}
+   const slug=profile?.slug||name.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||user.id;
+   const payload={id:user.id,slug,full_name:name,headline:form.headline.trim()||null,location:form.location.trim()||null,bio:form.bio.trim()||null,skills:form.skills.split(",").map(x=>x.trim()).filter(Boolean),website_url:form.website_url.trim()||null,linkedin_url:form.linkedin_url.trim()||null,years_experience:form.years_experience?Number(form.years_experience):null};
+   const {data,error}=await supabase.from("profiles").upsert(payload,{onConflict:"id"}).select("id,slug,full_name,headline,bio,location,skills,status,is_available,website_url,linkedin_url,years_experience").single();
+   if(error){setMessage("Profil belum tersimpan: "+error.message);return}
+   setProfile(data as Profile);
+   setForm({full_name:data.full_name||"",headline:data.headline||"",location:data.location||"",bio:data.bio||"",skills:(data.skills||[]).join(", "),website_url:data.website_url||"",linkedin_url:data.linkedin_url||"",years_experience:data.years_experience?.toString()||""});
+   setMessage("Berhasil! Profil profesional sudah tersimpan. Status akun: "+data.status+". Kamu tetap berada di dashboard.");
+  }catch(err){setMessage("Terjadi kendala saat menyimpan: "+(err instanceof Error?err.message:"Kesalahan tidak dikenal"))}
+  finally{setBusy(false)}
+ }
  async function saveWork(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!supabase)return;setBusy(true);const {data:{user}}=await supabase.auth.getUser();if(!user)return;const payload={profile_id:user.id,title:work.title,description:work.description||null,project_url:work.project_url||null,cover_image_url:work.cover_image_url||null,role:work.role||null,skills:work.skills.split(",").map(x=>x.trim()).filter(Boolean),is_published:true};
  const q=work.id?supabase.from("portfolio_items").update(payload).eq("id",work.id).eq("profile_id",user.id):supabase.from("portfolio_items").insert(payload);const {error}=await q;setBusy(false);setMessage(error?"Gagal menyimpan karya: "+error.message:"Portfolio tersimpan.");if(!error){setWork({id:"",title:"",description:"",project_url:"",cover_image_url:"",role:"",skills:""});setPreview("");await loadPortfolio(user.id)}}
  async function deleteWork(id:string){if(!supabase||!confirm("Hapus item portfolio ini?"))return;const {data:{user}}=await supabase.auth.getUser();if(!user)return;const {error}=await supabase.from("portfolio_items").delete().eq("id",id).eq("profile_id",user.id);setMessage(error?error.message:"Item portfolio dihapus.");await loadPortfolio(user.id)}
