@@ -33,7 +33,7 @@ export function MemberProfileAction({profileId,slug}:{profileId:string;slug:stri
   if(!supabase)return;
   const client:SupabaseClientType=supabase;
   let live=true;
-  void client.auth.getUser().then(({data:{user}}=>{if(live)setIsOwner(user?.id===profileId)}));
+  void client.auth.getUser().then(({data:{user}})=>{if(live)setIsOwner(user?.id===profileId)});
   return()=>{live=false};
  },[profileId]);
  if(!isOwner)return null;
