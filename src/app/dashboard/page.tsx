@@ -40,7 +40,7 @@ export default function Dashboard(){
    if(error){setMessage("Profil belum tersimpan: "+error.message);return}
    setProfile(data as Profile);
    setForm({full_name:data.full_name||"",headline:data.headline||"",location:data.location||"",bio:data.bio||"",skills:(data.skills||[]).join(", "),website_url:data.website_url||"",linkedin_url:data.linkedin_url||"",years_experience:data.years_experience?.toString()||""});
-   setMessage("Berhasil! Profil profesional sudah tersimpan. Status akun: "+data.status+". Kamu tetap berada di dashboard.");
+   setMessage("Profil berhasil disimpan. Membuka halaman profil...");router.push("/talent/"+data.slug);
   }catch(err){setMessage("Terjadi kendala saat menyimpan: "+(err instanceof Error?err.message:"Kesalahan tidak dikenal"))}
   finally{setBusy(false)}
  }
