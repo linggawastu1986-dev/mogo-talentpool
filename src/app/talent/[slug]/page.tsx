@@ -1,5 +1,5 @@
-import {MemberProfileAction} from "@/components/member-nav";
 "use client";
+import {MemberProfileAction} from "@/components/member-nav";
 import Link from "next/link";
 import {useEffect,useMemo,useState} from "react";
 import {useParams} from "next/navigation";
