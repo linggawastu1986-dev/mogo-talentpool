@@ -4,7 +4,7 @@ import {useEffect,useState} from "react";
 import {useRouter} from "next/navigation";
 import {supabase} from "@/lib/supabase";
 type SupabaseClientType = NonNullable<typeof supabase>;
-export function MemberHomeLink(){
+export function MemberHomeLink({homeMode=false}:{homeMode?:boolean}){
  const router=useRouter();
  const [loggedIn,setLoggedIn]=useState(false);
  const [ready,setReady]=useState(false);
@@ -30,6 +30,7 @@ export function MemberHomeLink(){
   router.refresh();
  }
  if(!ready)return <span>MOGO...</span>;
+ if(loggedIn&&homeMode)return <Link className="btn nav-cta" href="/dashboard">Profilku</Link>;
  if(loggedIn)return <button type="button" className="btn nav-cta" onClick={logout}>Logout</button>;
  return <Link className="btn nav-cta" href="/join">Join as Talent ↗</Link>;
 }
