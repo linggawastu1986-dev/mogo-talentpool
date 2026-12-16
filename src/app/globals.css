@@ -15,3 +15,23 @@
 /* New 5 Joiners */
 .new-joiners{padding:54px 0 70px}.new-joiners-heading{display:grid;grid-template-columns:1.1fr 1fr auto;gap:28px;align-items:center;margin-bottom:30px}.new-joiners-heading h2{font:700 clamp(32px,4vw,46px)/1.08 Manrope;letter-spacing:-2px;margin:12px 0 0}.new-joiners-heading h2 em{font-family:Georgia,serif;color:var(--coral);font-weight:400}.new-joiners-copy{border-left:1px solid #a9aa9d;padding-left:28px}.new-joiners-copy p{font-size:14px;margin:0 0 5px}.new-joiners-copy span{font-size:12px;color:var(--muted)}.new-joiners-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.new-joiner-card{background:#fbf8f1;border:1px solid #e8e1d6;border-radius:12px;overflow:hidden;box-shadow:0 3px 8px #29251c0a;min-width:0}.new-joiner-image{height:155px;display:block;position:relative;background:#e6dfd3;overflow:hidden}.new-joiner-image img{width:100%;height:100%;object-fit:cover;transition:transform .25s}.new-joiner-image:hover img{transform:scale(1.04)}.new-joiner-image>span{position:absolute;top:10px;left:10px;background:#fbf8f1;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:600}.new-joiner-placeholder{height:100%;display:grid;place-items:center;font:800 55px Manrope;color:var(--forest)}.new-joiner-info{padding:12px}.new-joiner-info h3{font:700 16px Manrope;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.new-joiner-info>p{font-size:12px;color:#60645b;margin:0 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.new-joiner-location{font-size:11px;color:#70736a}.new-joiner-skills{min-height:48px;padding:6px 0}.new-joiner-skills .pill{font-size:9px;padding:4px 7px;margin:2px}.new-joiner-link{display:block;text-align:center;border:1px solid var(--line);border-radius:6px;padding:9px;font-size:11px;font-weight:700;margin-top:6px}.new-joiners-empty{padding:20px;background:#ebece4;border-radius:8px;font-size:13px;color:#62665b}
 @media(max-width:950px){.new-joiners-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.new-joiners-heading{grid-template-columns:1fr 1fr}.new-joiners-heading>.btn{justify-self:start;grid-column:1/-1}}@media(max-width:600px){.new-joiners{padding:40px 0}.new-joiners-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.new-joiner-image{height:125px}.new-joiner-info{padding:9px}.new-joiner-info h3{font-size:14px}.new-joiners-heading{grid-template-columns:1fr;gap:14px}.new-joiners-copy{border-left:0;padding-left:0}.new-joiners-heading>.btn{grid-column:auto}}
+
+
+/* Talent directory profile cards */
+.person{padding:0 0 18px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:100%}
+.directory-photo{width:100%;height:230px;display:grid;place-items:center;overflow:hidden;background:#e6dfd3;color:var(--forest);font:800 58px Manrope}
+.directory-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+.directory-person-info{padding:16px 18px 0;width:100%}
+.directory-person-info .eyebrow{margin-bottom:9px}
+.directory-person-info h3{margin:0 0 5px;font-size:19px;line-height:1.2}
+.directory-title{margin:0 0 12px;font-size:13px;line-height:1.45;color:#62665d;min-height:19px}
+.directory-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.directory-badges .profile-status{font-size:10px;padding:6px 9px}
+.directory-badge{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:700;line-height:1.1}
+.directory-badge.verified{background:#e5eee8;color:#244536;border:1px solid #cbded1}
+.directory-badge.super{background:#f5e7a5;color:#574b19;border:1px solid #ead77d}
+.directory-bio{padding:0 18px;font-size:12px;line-height:1.65;color:#666a61;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.person>.pill{margin-left:18px;font-size:9px}
+.directory-view{margin:14px 18px 0;font-size:12px;font-weight:700;margin-top:auto;padding-top:14px}
+.directory-view a{color:var(--forest)}
+@media(max-width:600px){.directory-photo{height:180px}.directory-person-info{padding:12px 12px 0}.directory-person-info h3{font-size:16px}.directory-bio{padding:0 12px}.person>.pill{margin-left:12px}.directory-view{margin-left:12px}}
