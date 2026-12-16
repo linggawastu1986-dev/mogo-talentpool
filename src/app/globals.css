@@ -46,3 +46,10 @@
 .profile-status-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .profile-status-row .directory-badge{font-size:11px;padding:7px 11px}
 @media(max-width:600px){.directory-photo{height:auto;aspect-ratio:1/1}.directory-skills{width:calc(100% - 24px);margin-left:12px;margin-right:12px;gap:6px}.profile-status-row{gap:6px}}
+
+
+/* Align all talent profile links to the bottom edge of each directory card */
+.people{align-items:stretch}
+.person{height:100%;align-self:stretch}
+.directory-view{width:calc(100% - 36px);margin: auto 18px 0;padding-top:16px;flex-shrink:0}
+@media(max-width:600px){.directory-view{width:calc(100% - 24px);margin-left:12px;margin-right:12px}}
