@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import {useEffect,useState} from "react";
+import {useRouter} from "next/navigation";
 import {supabase} from "@/lib/supabase";
 type SupabaseClientType = NonNullable<typeof supabase>;
 export function MemberHomeLink(){
- const [href,setHref]=useState("/join");
- const [label,setLabel]=useState("Join as Talent");
+ const router=useRouter();
+ const [loggedIn,setLoggedIn]=useState(false);
  const [ready,setReady]=useState(false);
  useEffect(()=>{
   if(!supabase){setReady(true);return}
@@ -14,18 +15,23 @@ export function MemberHomeLink(){
   async function sync(){
    const {data:{user}}=await client.auth.getUser();
    if(!live)return;
-   if(!user){setHref("/join");setLabel("Join as Talent");setReady(true);return}
-   const {data}=await client.from("profiles").select("slug").eq("id",user.id).maybeSingle();
-   if(!live)return;
-   setHref(data?.slug?"/talent/"+data.slug:"/dashboard");
-   setLabel("Profilku");
+   setLoggedIn(!!user);
    setReady(true);
   }
   void sync();
-  const {data:{subscription}}=client.auth.onAuthStateChange(()=>{void sync()});
+  const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{if(live){setLoggedIn(!!session?.user);setReady(true)}});
   return()=>{live=false;subscription.unsubscribe()};
  },[]);
- return <Link className={label==="Join as Talent"?"btn nav-cta":""} href={href}>{ready?label:"MOGO..."}</Link>;
+ async function logout(){
+  if(!supabase)return;
+  await supabase.auth.signOut();
+  setLoggedIn(false);
+  router.push("/");
+  router.refresh();
+ }
+ if(!ready)return <span>MOGO...</span>;
+ if(loggedIn)return <button type="button" className="btn nav-cta" onClick={logout}>Logout</button>;
+ return <Link className="btn nav-cta" href="/join">Join as Talent ↗</Link>;
 }
 export function MemberProfileAction({profileId,slug}:{profileId:string;slug:string}){
  const [isOwner,setIsOwner]=useState(false);
