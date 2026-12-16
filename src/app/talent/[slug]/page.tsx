@@ -18,8 +18,13 @@ export default function Profile(){
  const [done,setDone]=useState(false);const [error,setError]=useState("");const [loading,setLoading]=useState(true);const [isOwner,setIsOwner]=useState(false);const [reviewBusy,setReviewBusy]=useState(false);const [reviewMessage,setReviewMessage]=useState("");
  const activeServices=useMemo(()=>services.filter(s=>s.is_active),[services]);
  useEffect(()=>{let live=true;async function go(){if(!supabase){setError("Koneksi database belum tersedia.");setLoading(false);return}
- const {data,error:profileError}=await supabase.from("profiles").select("id,slug,full_name,status,admin_review_note,headline,bio,location,skills,avatar_url,years_experience,website_url,linkedin_url,contact_whatsapp,contact_email,work_availability,is_super_member,super_member_until,is_available,created_at").eq("slug",slug).eq("status","verified").eq("is_published",true).maybeSingle();
- if(!live)return;const {data:{user}}=await supabase.auth.getUser();if(live&&user?.id===data?.id)setIsOwner(true);if(profileError){setError(profileError.message);setLoading(false);return}if(!data){setLoading(false);return}setP(data as P);void supabase.from("mogo_analytics_events").insert({event_type:"profile_click",profile_id:data.id}).then(({error})=>{if(error)console.error("MOGO profile analytics:",error.message)});
+ const {data:{user}}=await supabase.auth.getUser();
+ let isAdmin=false;
+ if(user){const {data:admin}=await supabase.rpc("is_mogo_admin");isAdmin=admin===true;}
+ const query=supabase.from("profiles").select("id,slug,full_name,status,admin_review_note,headline,bio,location,skills,avatar_url,years_experience,website_url,linkedin_url,contact_whatsapp,contact_email,work_availability,is_super_member,super_member_until,is_available,created_at").eq("slug",slug);
+ if(!isAdmin)query.eq("status","verified").eq("is_published",true);
+ const {data,error:profileError}=await query.maybeSingle();
+ if(!live)return;if(live&&user?.id===data?.id)setIsOwner(true);if(profileError){setError(profileError.message);setLoading(false);return}if(!data){setLoading(false);return}setP(data as P);if(!isAdmin)void supabase.from("mogo_analytics_events").insert({event_type:"profile_click",profile_id:data.id}).then(({error})=>{if(error)console.error("MOGO profile analytics:",error.message)});
  const [s,r,w,cl]=await Promise.all([
   supabase.from("services").select("id,title,description,delivery_type,is_active").eq("profile_id",data.id).eq("is_active",true).order("created_at"),
   supabase.from("rate_cards").select("id,service_id,label,amount,currency,billing_unit,notes,is_public").eq("profile_id",data.id).eq("is_public",true).order("created_at"),
