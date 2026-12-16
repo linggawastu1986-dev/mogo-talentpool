@@ -35,3 +35,14 @@
 .directory-view{margin:14px 18px 0;font-size:12px;font-weight:700;margin-top:auto;padding-top:14px}
 .directory-view a{color:var(--forest)}
 @media(max-width:600px){.directory-photo{height:180px}.directory-person-info{padding:12px 12px 0}.directory-person-info h3{font-size:16px}.directory-bio{padding:0 12px}.person>.pill{margin-left:12px}.directory-view{margin-left:12px}}
+
+
+/* Directory refinements: square photos, compact skill grid, aligned badges */
+.directory-photo{height:auto;aspect-ratio:1/1}
+.directory-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;width:calc(100% - 36px);margin:2px 18px 0}
+.directory-skills .pill{margin:0;min-width:0;text-align:center;white-space:normal;line-height:1.3}
+.directory-skills .pill:nth-child(n+5){display:none}
+.person>.pill{margin-left:0}
+.profile-status-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.profile-status-row .directory-badge{font-size:11px;padding:7px 11px}
+@media(max-width:600px){.directory-photo{height:auto;aspect-ratio:1/1}.directory-skills{width:calc(100% - 24px);margin-left:12px;margin-right:12px;gap:6px}.profile-status-row{gap:6px}}
