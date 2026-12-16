@@ -1,4 +1,5 @@
 "use client";
+// Homepage test variant: Meet Our Talent carousel (7 profiles, 5 visible).
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {supabase} from "@/lib/supabase";
