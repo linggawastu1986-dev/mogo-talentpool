@@ -5,7 +5,7 @@ import {useEffect,useMemo,useState} from "react";
 import {useParams} from "next/navigation";
 import {supabase} from "@/lib/supabase";
 
-type P={id:string;slug:string;full_name:string;headline:string|null;bio:string|null;location:string|null;skills:string[]|null;avatar_url:string|null;years_experience:number|null;website_url:string|null;linkedin_url:string|null;contact_whatsapp:string|null;contact_email:string|null;is_available:boolean;created_at:string};
+type P={id:string;slug:string;full_name:string;headline:string|null;bio:string|null;location:string|null;skills:string[]|null;avatar_url:string|null;years_experience:number|null;website_url:string|null;linkedin_url:string|null;contact_whatsapp:string|null;contact_email:string|null;is_super_member:boolean;super_member_until:string|null;is_available:boolean;created_at:string};
 type Service={id:string;title:string;description:string|null;delivery_type:string|null;is_active:boolean};
 type Rate={id:string;service_id:string|null;label:string;amount:number|null;currency:string;billing_unit:string;notes:string|null;is_public:boolean};
 type Work={id:string;title:string;description:string|null;project_url:string|null;cover_image_url:string|null;role:string|null;skills:string[]|null};
@@ -16,7 +16,7 @@ export default function Profile(){
  const [done,setDone]=useState(false);const [error,setError]=useState("");const [loading,setLoading]=useState(true);
  const activeServices=useMemo(()=>services.filter(s=>s.is_active),[services]);
  useEffect(()=>{let live=true;async function go(){if(!supabase){setError("Koneksi database belum tersedia.");setLoading(false);return}
- const {data,error:profileError}=await supabase.from("profiles").select("id,slug,full_name,headline,bio,location,skills,avatar_url,years_experience,website_url,linkedin_url,contact_whatsapp,contact_email,is_available,created_at").eq("slug",slug).maybeSingle();
+ const {data,error:profileError}=await supabase.from("profiles").select("id,slug,full_name,headline,bio,location,skills,avatar_url,years_experience,website_url,linkedin_url,contact_whatsapp,contact_email,is_super_member,super_member_until,is_available,created_at").eq("slug",slug).maybeSingle();
  if(!live)return;if(profileError){setError(profileError.message);setLoading(false);return}if(!data){setLoading(false);return}setP(data as P);
  const [s,r,w]=await Promise.all([
   supabase.from("services").select("id,title,description,delivery_type,is_active").eq("profile_id",data.id).eq("is_active",true).order("created_at"),
@@ -33,7 +33,7 @@ export default function Profile(){
   <div className="wrap profile-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/talent">Explore Talent</Link><span>/</span><b>{p.full_name}</b></div>
   <section className="wrap profile-hero">
    <div className="profile-photo">{p.avatar_url?<img src={p.avatar_url} alt={p.full_name}/>:<div className="profile-photo-placeholder">{p.full_name.slice(0,1).toUpperCase()}</div>}</div>
-   <div className="profile-intro"><div className="profile-status"><span>✓</span> {p.is_available?"Independent Talent":"Talent Profile"}</div><h1>{p.full_name}</h1><h2>{p.headline||"Independent Professional"}</h2><div className="profile-meta">{p.location&&<span>⌖ {p.location}</span>}{p.years_experience!==null&&<span>◷ {p.years_experience} tahun pengalaman</span>}</div><div className="profile-tags">{(p.skills||[]).map(s=><span className="pill" key={s}>{s}</span>)}</div><p className="profile-short-bio">{p.bio}</p></div>
+   <div className="profile-intro"><div className="profile-status"><span>✓</span> {p.is_available?"Independent Talent":"Talent Profile"}</div><h1>{p.full_name} {p.is_super_member&&p.super_member_until&&new Date(p.super_member_until)>new Date()&&<span className="pill">✦ Super Member</span>}</h1><h2>{p.headline||"Independent Professional"}</h2><div className="profile-meta">{p.location&&<span>⌖ {p.location}</span>}{p.years_experience!==null&&<span>◷ {p.years_experience} tahun pengalaman</span>}</div><div className="profile-tags">{(p.skills||[]).map(s=><span className="pill" key={s}>{s}</span>)}</div><p className="profile-short-bio">{p.bio}</p></div>
    <aside className="profile-action"><a className="btn profile-inquiry-btn" href="#inquiry">✉ Kirim Inquiry</a>{p.contact_whatsapp&&<a className="btn" href={"https://wa.me/"+p.contact_whatsapp.replace(/\\D/g,"")} target="_blank" rel="noreferrer">WhatsApp ↗</a>}{p.contact_email&&<a className="btn alt" href={"mailto:"+p.contact_email}>Email ↗</a>}<MemberProfileAction profileId={p.id} slug={p.slug}/><div className="profile-action-note"><b>{p.is_available?"Terbuka untuk peluang":"Profil Profesional"}</b><p>{p.is_available?"Hubungi talent ini untuk membicarakan kebutuhan proyek.":"Kirim inquiry untuk menanyakan ketersediaan."}</p>{p.website_url&&<a href={p.website_url} target="_blank" rel="noreferrer">Website ↗</a>}{p.linkedin_url&&<a href={p.linkedin_url} target="_blank" rel="noreferrer">LinkedIn ↗</a>}</div></aside>
   </section>
   <nav className="wrap profile-tabs"><a href="#about">Tentang</a><a href="#portfolio">Portfolio ({works.length})</a><a href="#services">Layanan & Tarif</a><a href="#inquiry">Kirim Inquiry</a></nav>
