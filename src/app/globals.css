@@ -329,3 +329,8 @@ input,select,textarea{font-size:16px}button,.btn{min-height:42px}
  .directory-new-badge,.new-joiner-new-badge{font-size:8px;padding:4px 6px}
  .directory-skills .pill,.new-joiner-skills .pill{font-size:10px;padding:7px 6px}
 }
+
+/* "New" is a compact status badge beside Verified Member */
+.directory-badge.new{background:#f5e7a5;color:#574b19;border:1px solid #ead77d}
+.directory-photo-badges,.new-joiner-photo-badges{align-items:center}
+.directory-photo-badges .directory-badge,.new-joiner-photo-badges .directory-badge{white-space:nowrap}
