@@ -1,7 +1,8 @@
 import {MemberHomeLink} from "@/components/member-nav";
 import NewJoiners from "@/components/new-joiners";
+import HomeAnalytics from "@/components/home-analytics";
 import Link from "next/link";
-export default function Home(){return <main className="site-shell">
+export default function Home(){return <main className="site-shell"><HomeAnalytics/>
 <header className="wrap nav"><Link className="brand" href="/"><span className="brand-main">MOGO<span>.</span> TALENT</span><small>Powered by Move On Game On</small></Link><nav className="navlinks"><Link href="/talent">Explore Talent</Link><a href="#how">How It Works</a><MemberHomeLink/></nav></header>
 <section className="wrap hero hero-layout"><div className="hero-copy"><div className="eyebrow"><i/> MOVE ON. GAME ON.</div><h1>Talent meets opportunity. <em>Great things happen.</em></h1><p>Temukan talent independen, bangun koneksi profesional, dan mulai kolaborasi yang membawa ide lebih jauh.</p><p className="hero-small">MOGO mempertemukan individu berbakat dengan peluang dan orang-orang yang tepat untuk menciptakan sesuatu yang bermakna.</p><div className="actions"><Link className="btn" href="/talent">Explore Talent <span>↗</span></Link><Link className="btn alt" href="/join">Join as Talent</Link></div><div className="hero-proof"><span className="proof-mark">✳</span><span>Independent minds.<br/><b>Meaningful work.</b></span></div></div>
 <div className="hero-art" aria-label="Abstract MOGO creative collage"><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="art-sticker">GOOD<br/>WORK<br/><b>STARTS HERE.</b></div><div className="art-sun">✳</div><div className="art-card card-top"><span>01 / DISCOVER</span><b>Find your<br/>next creative<br/>partner.</b></div><div className="art-card card-bottom"><span>THE MOGO WAY</span><b>Ideas into<br/><i>action.</i></b></div><div className="art-caption">A community built<br/>around what you do.</div></div></section>
