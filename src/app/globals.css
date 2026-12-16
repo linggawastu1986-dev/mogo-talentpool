@@ -60,3 +60,28 @@
 .people>.person{display:flex;flex-direction:column;align-items:stretch;align-self:stretch;height:100%;min-width:0;box-sizing:border-box}
 .people>.person>.directory-view{display:block;width:auto;margin: auto 18px 0;padding-top:16px;padding-bottom:0;flex:0 0 auto}
 @media(max-width:600px){.people>.person>.directory-view{margin-left:12px;margin-right:12px}}
+
+
+/* Approved talent directory card layout */
+.people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:16px;margin-top:28px}
+.people>.person{display:flex;flex-direction:column;align-items:stretch;align-self:stretch;height:100%;min-width:0;padding:0 0 16px;overflow:hidden;border:1px solid #e8e1d6;border-radius:14px;background:#fbf8f1;box-shadow:0 3px 10px #29251c0c}
+.directory-photo{position:relative;display:block;width:100%;height:auto;aspect-ratio:1/1;overflow:hidden;background:#e6dfd3;color:var(--forest)}
+.directory-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.directory-photo-placeholder{position:absolute;inset:0;display:grid;place-items:center;font:800 58px Manrope;color:var(--forest);background:#e6dfd3}
+.directory-new-badge{position:absolute;top:12px;left:12px;z-index:2;padding:7px 11px;border-radius:24px;background:#fbf8f1;color:var(--ink);font-size:11px;font-weight:700}
+.directory-photo-badges{position:absolute;z-index:2;left:12px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px}
+.directory-photo-badges .directory-badge{box-shadow:0 1px 4px #00000012}
+.directory-person-info{width:100%;padding:15px 16px 0}
+.directory-person-info .eyebrow{margin:0 0 8px;font-size:9px}
+.directory-person-info h3{margin:0 0 6px;font:700 17px/1.25 Manrope;white-space:normal;overflow-wrap:anywhere}
+.directory-title{margin:0;color:#62665d;font-size:13px;line-height:1.4;min-height:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.directory-badges{display:flex;flex-wrap:wrap;gap:6px}
+.directory-badges .profile-status{font-size:10px;padding:6px 9px}
+.directory-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:calc(100% - 32px);margin:14px 16px 0;align-content:start}
+.directory-skills .pill{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;min-height:34px;margin:0;padding:6px 8px;white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:10px}
+.people>.person>.directory-view{display:block;width:calc(100% - 32px);margin:auto 16px 0;padding-top:20px;flex:0 0 auto}
+.directory-view a{display:flex;justify-content:center;align-items:center;min-height:44px;width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;color:var(--ink);font-size:12px;font-weight:700;text-align:center}
+.directory-view a:hover{background:#e9e6dc;border-color:#c9c4b7}
+@media(max-width:1150px){.people{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.directory-person-info{padding:12px 12px 0}.directory-person-info h3{font-size:15px}.directory-skills{width:calc(100% - 24px);margin-left:12px;margin-right:12px}.people>.person>.directory-view{width:calc(100% - 24px);margin-left:12px;margin-right:12px}}
+@media(max-width:420px){.people{grid-template-columns:1fr}.directory-photo{aspect-ratio:1/1}}
