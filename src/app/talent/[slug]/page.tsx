@@ -29,7 +29,7 @@ export default function Profile(){
  if(loading)return <main className="wrap directory"><p>Memuat profil talent...</p></main>;
  if(!p)return <main className="wrap directory"><p>Profil tidak ditemukan.</p><Link href="/talent">← Semua talent</Link>{error&&<p>{error}</p>}</main>;
  return <main className="talent-profile">
-  <header className="wrap nav"><Link className="brand" href="/">MOGO<span>.</span></Link><nav className="navlinks"><Link href="/talent">Explore Talent</Link><Link className="btn nav-cta" href="/join">Join as Talent ↗</Link></nav></header>
+  <header className="wrap nav"><Link className="brand" href="/"><span className="brand-main">MOGO<span>.</span> TALENT</span><small>Powered by Move On Game On</small></Link><nav className="navlinks"><Link href="/talent">Explore Talent</Link><Link className="btn nav-cta" href="/join">Join as Talent ↗</Link></nav></header>
   <div className="wrap profile-breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/talent">Explore Talent</Link><span>/</span><b>{p.full_name}</b></div>
   <section className="wrap profile-hero">
    <div className="profile-photo">{p.avatar_url?<img src={p.avatar_url} alt={p.full_name}/>:<div className="profile-photo-placeholder">{p.full_name.slice(0,1).toUpperCase()}</div>}</div>
