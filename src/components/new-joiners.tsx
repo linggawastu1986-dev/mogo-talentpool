@@ -9,8 +9,10 @@ export default function NewJoiners(){
  const [items,setItems]=useState<Talent[]>([]);
  const [loading,setLoading]=useState(true);
  const [connected,setConnected]=useState(true);
- const [active,setActive]=useState(0);\n const [now,setNow]=useState(0);
- const rail=useRef<HTMLDivElement>(null);\n useEffect(()=>{setNow(Date.now());const timer=window.setInterval(()=>setNow(Date.now()),60_000);return()=>window.clearInterval(timer)},[]);
+ const [active,setActive]=useState(0);
+ const [now,setNow]=useState(0);
+ const rail=useRef<HTMLDivElement>(null);
+ useEffect(()=>{setNow(Date.now());const timer=window.setInterval(()=>setNow(Date.now()),60_000);return()=>window.clearInterval(timer)},[]);
  useEffect(()=>{let live=true;async function load(){if(!supabase){setConnected(false);setLoading(false);return}const {data,error}=await supabase.from("profiles").select("id,slug,full_name,headline,location,skills,avatar_url,created_at,status,work_availability,is_super_member,super_member_until").eq("status","verified").eq("is_published",true).order("created_at",{ascending:false}).limit(5);if(!live)return;if(error){setConnected(false)}else setItems((data||[]) as Talent[]);setLoading(false)}load();return()=>{live=false}},[]);
  const updateActive=()=>{const el=rail.current;if(!el)return;const cards=Array.from(el.querySelectorAll<HTMLElement>(".new-joiner-card"));if(!cards.length)return;const left=el.scrollLeft;let index=0;let best=Infinity;cards.forEach((card,i)=>{const d=Math.abs(card.offsetLeft-el.offsetLeft-left);if(d<best){best=d;index=i}});setActive(index)};
  const goTo=(index:number)=>{const el=rail.current;const card=el?.querySelectorAll<HTMLElement>(".new-joiner-card")[index];if(el&&card)el.scrollTo({left:card.offsetLeft-el.offsetLeft,behavior:"smooth"});};
