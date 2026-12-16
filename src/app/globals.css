@@ -334,3 +334,10 @@ input,select,textarea{font-size:16px}button,.btn{min-height:42px}
 .directory-badge.new{background:#f5e7a5;color:#574b19;border:1px solid #ead77d}
 .directory-photo-badges,.new-joiner-photo-badges{align-items:center}
 .directory-photo-badges .directory-badge,.new-joiner-photo-badges .directory-badge{white-space:nowrap}
+
+
+/* Talent directory: four cards per desktop row, preserve existing card design */
+.people{grid-template-columns:repeat(4,minmax(0,1fr))}
+.directory-skills .pill{overflow-wrap:normal;word-break:normal;hyphens:none}
+@media(max-width:800px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.people{grid-template-columns:minmax(0,1fr)}}
