@@ -236,3 +236,22 @@ input,select,textarea{font-size:16px}button,.btn{min-height:42px}
  .new-joiners-mobile-cta{display:flex;justify-content:center;width:100%;margin-top:8px}
 }
 @media(min-width:761px){.new-joiners-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+
+/* Equal-height New Joiners cards: reserve identical space even when profile fields are empty */
+.new-joiners-grid{align-items:stretch;grid-auto-rows:1fr}
+.new-joiner-card{height:100%;display:flex;flex-direction:column;min-height:0}
+.new-joiner-image{flex:0 0 auto;aspect-ratio:1/1;height:auto}
+.new-joiner-info{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.new-joiner-info h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.5em;max-height:2.5em;line-height:1.25}
+.new-joiner-info>p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.8em;max-height:2.8em;line-height:1.4}
+.new-joiner-location{min-height:1.4em;max-height:1.4em;overflow:hidden}
+.new-joiner-availability{min-height:27px;display:flex;align-items:center}
+.new-joiner-skills{min-height:82px;height:82px;grid-template-rows:repeat(2,minmax(34px,1fr));overflow:hidden;align-content:start}
+.new-joiner-skills:empty::before{content:"";display:block;grid-column:1/-1;grid-row:1/3}
+.new-joiner-link{flex:0 0 auto;margin-top:auto}
+@media(max-width:760px){
+ .new-joiner-card{height:auto;min-height:0}
+ .new-joiner-info h3{font-size:16px}
+ .new-joiner-skills{min-height:78px;height:78px;grid-template-rows:repeat(2,minmax(32px,1fr))}
+}
