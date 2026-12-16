@@ -314,3 +314,18 @@ input,select,textarea{font-size:16px}button,.btn{min-height:42px}
  .profile-inquiry-bottom .profile-inquiry-form label:nth-of-type(5){grid-column:auto}
  .profile-inquiry-bottom .profile-inquiry-form button,.profile-inquiry-bottom .profile-inquiry-form .notice{grid-column:auto}
 }
+
+
+/* Talent card polish: keep the new-member label beside the name, never over faces */
+.directory-name-row,.new-joiner-name-row{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;margin:0 0 7px}
+.directory-name-row h3,.new-joiner-name-row h3{min-width:0;flex:1;margin:0;line-height:1.2}
+.directory-new-badge,.new-joiner-new-badge{position:static;display:inline-flex;align-items:center;flex:0 0 auto;white-space:nowrap;padding:5px 8px;border:1px solid #e5dfd2;border-radius:8px;background:#fbf8f1;color:var(--ink);font-size:9px;font-weight:700;line-height:1.1}
+.directory-skills .pill,.new-joiner-skills .pill{border-radius:10px;padding:8px 9px;margin:0;font-size:10px;line-height:1.25;min-height:34px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.directory-person-info h3{font-size:16px}
+.new-joiner-info h3{font-size:15px}
+@media(max-width:600px){
+ .directory-name-row,.new-joiner-name-row{align-items:flex-start;gap:5px}
+ .directory-name-row h3,.new-joiner-name-row h3{font-size:14px}
+ .directory-new-badge,.new-joiner-new-badge{font-size:8px;padding:4px 6px}
+ .directory-skills .pill,.new-joiner-skills .pill{font-size:10px;padding:7px 6px}
+}
