@@ -2,7 +2,8 @@
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
 import {supabase} from "@/lib/supabase";
-import {imageSourceFromLink} from "@/lib/image-url";\nimport {formatDisplayText,shortDisplayName} from "@/lib/display-format";
+import {imageSourceFromLink} from "@/lib/image-url";
+import {formatDisplayText,shortDisplayName} from "@/lib/display-format";
 type Talent={id:string;slug:string;full_name:string;headline:string|null;location:string|null;skills:string[]|null;avatar_url:string|null;created_at:string;status:string;work_availability:string|null;is_super_member:boolean;super_member_until:string|null};
 export default function NewJoiners(){
  const [items,setItems]=useState<Talent[]>([]);
