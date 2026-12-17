@@ -416,3 +416,16 @@ input,select,textarea{font-size:16px}button,.btn{min-height:42px}
  .dashboard-tip{padding:14px;gap:10px}
  .dashboard-editor .notice{overflow-wrap:anywhere}
 }
+
+
+/* MOGO Profile Card Generator */
+.profile-card-page{padding-bottom:72px}
+.profile-card-tools{display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:16px;align-items:end;margin:22px 0}
+.profile-card-tools label{font-size:13px;font-weight:700;color:var(--ink)}
+.profile-card-tools .field{margin:7px 0 0;width:100%}
+.profile-card-check{display:flex;align-items:center;gap:9px;min-height:48px;padding:10px 13px;border:1px solid var(--line);border-radius:8px;background:#fffdfa}
+.profile-card-check input{width:17px;height:17px;accent-color:var(--forest)}
+.profile-card-preview{width:min(100%,760px);margin:24px auto;padding:14px;background:#e8e5dc;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.profile-card-preview canvas{display:block;width:100%;height:auto;border-radius:7px;box-shadow:0 8px 30px rgba(25,40,32,.12)}
+.profile-card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:720px){.profile-card-tools{grid-template-columns:1fr}.profile-card-check{min-height:44px}.profile-card-actions{display:grid;grid-template-columns:1fr}.profile-card-actions .btn{justify-content:center}.profile-card-preview{padding:6px;border-radius:10px}}
