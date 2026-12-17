@@ -6,7 +6,7 @@ import {useParams} from "next/navigation";
 import {supabase} from "@/lib/supabase";
 import {imageSourceFromLink} from "@/lib/image-url";
 
-type P={id:string;slug:string;full_name:string;status:string;admin_review_note:string|null;headline:string|null;bio:string|null;location:string|null;skills:string[]|null;avatar_url:string|null;years_experience:number|null;website_url:string|null;linkedin_url:string|null;contact_whatsapp:string|null;contact_email:string|null;work_availability:string;is_super_member:boolean;super_member_until:string|null;is_available:boolean;created_at:string};
+type P={id:string;slug:string;full_name:string;status:string;is_published:boolean;admin_review_note:string|null;headline:string|null;bio:string|null;location:string|null;skills:string[]|null;avatar_url:string|null;years_experience:number|null;website_url:string|null;linkedin_url:string|null;contact_whatsapp:string|null;contact_email:string|null;work_availability:string;is_super_member:boolean;super_member_until:string|null;is_available:boolean;created_at:string};
 type Service={id:string;title:string;description:string|null;delivery_type:string|null;is_active:boolean};
 type Rate={id:string;service_id:string|null;label:string;amount:number|null;currency:string;billing_unit:string;notes:string|null;is_public:boolean};
 type Client={id:string;company_name:string;sort_order:number};
@@ -15,25 +15,23 @@ const money=(amount:number|null,currency:string)=>amount===null?"Hubungi untuk t
 export default function Profile(){
  const {slug}=useParams<{slug:string}>();
  const [p,setP]=useState<P|null>(null);const [clients,setClients]=useState<Client[]>([]);const [services,setServices]=useState<Service[]>([]);const [rates,setRates]=useState<Rate[]>([]);const [works,setWorks]=useState<Work[]>([]);
- const [done,setDone]=useState(false);const [error,setError]=useState("");const [loading,setLoading]=useState(true);const [isOwner,setIsOwner]=useState(false);const [reviewBusy,setReviewBusy]=useState(false);const [reviewMessage,setReviewMessage]=useState("");
+ const [done,setDone]=useState(false);const [error,setError]=useState("");const [loading,setLoading]=useState(true);const [isOwner,setIsOwner]=useState(false);
  const activeServices=useMemo(()=>services.filter(s=>s.is_active),[services]);
  useEffect(()=>{let live=true;async function go(){if(!supabase){setError("Koneksi database belum tersedia.");setLoading(false);return}
  const {data:{user}}=await supabase.auth.getUser();
  let isAdmin=false;
  if(user){const {data:admin}=await supabase.rpc("is_mogo_admin");isAdmin=admin===true;}
- const query=supabase.from("profiles").select("id,slug,full_name,status,admin_review_note,headline,bio,location,skills,avatar_url,years_experience,website_url,linkedin_url,contact_whatsapp,contact_email,work_availability,is_super_member,super_member_until,is_available,created_at").eq("slug",slug);
- if(!isAdmin)query.eq("status","verified").eq("is_published",true);
+ const query=supabase.from("profiles").select("id,slug,full_name,status,is_published,admin_review_note,headline,bio,location,skills,avatar_url,years_experience,website_url,linkedin_url,contact_whatsapp,contact_email,work_availability,is_super_member,super_member_until,is_available,created_at").eq("slug",slug);
  const {data,error:profileError}=await query.maybeSingle();
- if(!live)return;if(live&&user?.id===data?.id)setIsOwner(true);if(profileError){setError(profileError.message);setLoading(false);return}if(!data){setLoading(false);return}setP(data as P);if(!isAdmin)void supabase.from("mogo_analytics_events").insert({event_type:"profile_click",profile_id:data.id}).then(({error})=>{if(error)console.error("MOGO profile analytics:",error.message)});
+ if(!live)return;if(profileError){setError(profileError.message);setLoading(false);return}if(!data){setLoading(false);return}const owner=user?.id===data.id;if(owner)setIsOwner(true);if(!isAdmin&&!owner&&(data.status!=="verified"||!data.is_published)){setLoading(false);return}setP(data as P);if(!isAdmin&&!owner&&data.status==="verified"&&data.is_published)void supabase.from("mogo_analytics_events").insert({event_type:"profile_click",profile_id:data.id}).then(({error})=>{if(error)console.error("MOGO profile analytics:",error.message)});
  const [s,r,w,cl]=await Promise.all([
-  supabase.from("services").select("id,title,description,delivery_type,is_active").eq("profile_id",data.id).eq("is_active",true).order("created_at"),
-  supabase.from("rate_cards").select("id,service_id,label,amount,currency,billing_unit,notes,is_public").eq("profile_id",data.id).eq("is_public",true).order("created_at"),
-  supabase.from("portfolio_items").select("id,title,description,project_url,cover_image_url,role,skills").eq("profile_id",data.id).eq("is_published",true).order("sort_order"),
+  supabase.from("services").select("id,title,description,delivery_type,is_active").eq("profile_id",data.id).order("created_at").then(result=>owner||isAdmin?result:{...result,data:(result.data||[]).filter(x=>x.is_active)}),
+  supabase.from("rate_cards").select("id,service_id,label,amount,currency,billing_unit,notes,is_public").eq("profile_id",data.id).order("created_at").then(result=>owner||isAdmin?result:{...result,data:(result.data||[]).filter(x=>x.is_public)}),
+  supabase.from("portfolio_items").select("id,title,description,project_url,cover_image_url,role,skills,is_published").eq("profile_id",data.id).order("sort_order").then(result=>owner||isAdmin?result:{...result,data:(result.data||[]).filter(x=>x.is_published)}),
   supabase.from("profile_clients").select("id,company_name,sort_order").eq("profile_id",data.id).order("sort_order").order("created_at")
  ]);
  if(!live)return;setServices((s.data||[]) as Service[]);setRates((r.data||[]) as Rate[]);setWorks((w.data||[]) as Work[]);setClients((cl.data||[]) as Client[]);setLoading(false)
  }go();return()=>{live=false}},[slug]);
- async function requestVerification(){if(!supabase||!p||!isOwner)return;setReviewBusy(true);setReviewMessage("Mengajukan verifikasi...");const {error}=await supabase.rpc("submit_profile_for_review");setReviewBusy(false);if(error){setReviewMessage("Pengajuan gagal: "+error.message);return}setP({...p,status:"pending_review"});setReviewMessage("Profil berhasil diajukan untuk verifikasi admin MOGO.");}
  async function send(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!supabase||!p)return;setError("");const f=new FormData(e.currentTarget);const {error}=await supabase.from("inquiries").insert({profile_id:p.id,sender_name:f.get("name"),sender_email:f.get("email"),company_name:f.get("company"),subject:f.get("subject"),message:f.get("message"),status:"new"});if(!error)setDone(true);else setError("Pesan belum terkirim: "+error.message)}
  if(loading)return <main className="wrap directory"><p>Memuat profil talent...</p></main>;
  if(!p)return <main className="wrap directory"><p>Profil tidak ditemukan.</p><Link href="/talent">← Semua talent</Link>{error&&<p>{error}</p>}</main>;
@@ -47,7 +45,7 @@ export default function Profile(){
     <h1>{p.full_name}</h1><h2>{p.headline||"Independent Professional"}</h2><div className="profile-meta">{p.location&&<span>⌖ {p.location}</span>}{p.years_experience!==null&&<span>◷ {p.years_experience} tahun pengalaman</span>}</div>
     <div className="profile-contact-buttons">{p.contact_whatsapp&&<a className="btn" href={"https://wa.me/"+p.contact_whatsapp.replace(/\D/g,"")} target="_blank" rel="noreferrer">◉ WhatsApp ↗</a>}{p.contact_email&&<a className="btn" href={"mailto:"+p.contact_email}>✉ Email ↗</a>}</div>
     <MemberProfileAction profileId={p.id} slug={p.slug}/>
-    {isOwner&&p.status!=="verified"&&<div className="notice profile-verification"><b>Verifikasi Profil</b><p>{p.status==="pending_review"?"Profil sedang ditinjau admin MOGO.":p.status==="revision_requested"?"Profil perlu diperbaiki sebelum diajukan kembali.":"Profil belum diverifikasi. Ajukan agar mendapatkan badge Verified Member."}</p>{p.status==="revision_requested"&&p.admin_review_note&&<p><strong>Catatan admin:</strong> {p.admin_review_note}</p>}<button type="button" className="btn" disabled={reviewBusy||p.status==="pending_review"} onClick={requestVerification}>{reviewBusy?"Mengirim...":p.status==="pending_review"?"On review":p.status==="revision_requested"?"Ajukan ulang verifikasi":"Verifikasi Profil"}</button>{reviewMessage&&<p role="status">{reviewMessage}</p>}</div>}
+    {isOwner&&<div className="notice profile-verification"><b>{p.status==="verified"?(p.is_published?"Profil sudah tayang":"Profil Verified — menunggu publikasi admin"):p.status==="pending_review"?"Verifikasi sedang diproses":p.status==="revision_requested"?"Profil perlu revisi":"Pratinjau profil pribadi"}</b><p>{p.status==="verified"?(p.is_published?"Profil Anda dapat dilihat publik.":"Profil ini hanya terlihat oleh Anda dan admin sampai admin memublikasikannya."):p.status==="pending_review"?"Profil ini hanya terlihat oleh Anda dan admin selama pemeriksaan.":"Ini adalah tampilan profil pribadi. Profil belum muncul di direktori publik."}</p><Link className="btn alt" href="/dashboard">Kembali ke Dashboard</Link></div>}
     {clients.length>0&&<div className="profile-panel profile-identity-clients"><h3>Klien &amp; Perusahaan</h3>{clients.map(client=><p className="profile-check" key={client.id}>✓ {client.company_name}</p>)}</div>}
    </aside>
    <div className="profile-content">
