@@ -27,7 +27,7 @@ export default function Profile(){
  const [s,r,w,cl]=await Promise.all([
   supabase.from("services").select("id,title,description,delivery_type,is_active").eq("profile_id",data.id).order("created_at").then(result=>owner||isAdmin?result:{...result,data:(result.data||[]).filter(x=>x.is_active)}),
   supabase.from("rate_cards").select("id,service_id,label,amount,currency,billing_unit,notes,is_public").eq("profile_id",data.id).order("created_at").then(result=>owner||isAdmin?result:{...result,data:(result.data||[]).filter(x=>x.is_public)}),
-  supabase.from("portfolio_items").select("id,title,description,project_url,cover_image_url,role,skills").eq("profile_id",data.id).order("sort_order").then(result=>owner||isAdmin?result:{...result,data:(result.data||[]).filter(x=>x.is_published)}),
+  supabase.from("portfolio_items").select("id,title,description,project_url,cover_image_url,role,skills,is_published").eq("profile_id",data.id).order("sort_order").then(result=>owner||isAdmin?result:{...result,data:(result.data||[]).filter(x=>x.is_published)}),
   supabase.from("profile_clients").select("id,company_name,sort_order").eq("profile_id",data.id).order("sort_order").order("created_at")
  ]);
  if(!live)return;setServices((s.data||[]) as Service[]);setRates((r.data||[]) as Rate[]);setWorks((w.data||[]) as Work[]);setClients((cl.data||[]) as Client[]);setLoading(false)
