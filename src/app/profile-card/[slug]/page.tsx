@@ -26,7 +26,8 @@ export default function ProfileCardPage(){
  setAllowed(true);setProfile(p as Profile);
  const [{data:s},{data:r},{data:c}]=await Promise.all([supabase.from("services").select("id,title,is_active").eq("profile_id",p.id).eq("is_active",true),supabase.from("rate_cards").select("service_id,label,amount,currency,billing_unit,is_public").eq("profile_id",p.id).eq("is_public",true),supabase.from("profile_clients").select("company_name,sort_order").eq("profile_id",p.id).order("sort_order")]);
  if(!live)return;const activeServices=(s||[]) as Service[];setServices(activeServices);setSelectedServiceIds(activeServices.map(service=>service.id));setRates((r||[]) as Rate[]);setClients((c||[]) as Client[]);setLoading(false)}void load();return()=>{live=false}},[slug,router]);
- const selectedServices=services.filter(service=>selectedServiceIds.includes(service.id));\n const photoUrl=profile?.avatar_url?imageSourceFromLink(profile.avatar_url):"";
+ const selectedServices=services.filter(service=>selectedServiceIds.includes(service.id));
+ const photoUrl=profile?.avatar_url?imageSourceFromLink(profile.avatar_url):"";
  useEffect(()=>{if(!profile||!allowed)return;let cancelled=false;const canvas=canvasRef.current;if(!canvas)return;const ctx=canvas.getContext("2d");if(!ctx)return;
  const render=async()=>{const baseHeight=format==="story"?1920:format==="square"?1080:1350;const height=baseHeight+(showRates?Math.max(0,selectedServices.length-2)*52:0);canvas.width=W;canvas.height=height;ctx.fillStyle="#f5f1e9";ctx.fillRect(0,0,W,height);
  const dark="#173d31",green="#315a48",muted="#656a61",line="#d9d6ca",cream="#ebe9dc",gold="#f2d75e";
