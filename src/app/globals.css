@@ -360,3 +360,59 @@ input,select,textarea{font-size:16px}button,.btn{min-height:42px}
  .people>.person>.directory-skills .pill{height:56px;min-height:56px;max-height:56px;padding:6px}
  .directory-skill-label{font-size:10px;line-height:1.25}
 }
+
+/* Dashboard tab refresh: profile, portfolio and services */
+.dashboard-tab-heading{margin:4px 0 22px}
+.dashboard-tab-heading h2{font:800 clamp(30px,4vw,40px)/1.1 Manrope;letter-spacing:-1.7px;margin:9px 0 8px}
+.dashboard-tab-heading p{margin:0;color:var(--muted);line-height:1.65;max-width:720px}
+.dashboard-tip{display:flex;gap:14px;align-items:flex-start;background:#e8eee5;border:1px solid #d9e1d5;border-radius:12px;padding:17px 20px;margin:18px 0 22px}
+.dashboard-tip:before{content:"✦";font-size:22px;color:var(--forest)}
+.dashboard-tip strong{display:block;font:700 15px Manrope;margin-bottom:4px}
+.dashboard-tip p{margin:0;color:#62685e;font-size:13px;line-height:1.55}
+.dashboard-editor{max-width:none;background:#fffdfa;border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.dashboard-editor>h2,.dashboard-editor>.dashboard-tab-heading,.dashboard-editor>.dashboard-form-title,.dashboard-editor>.notice,.dashboard-editor>.dashboard-rate-fields,.dashboard-editor>button{grid-column:1/-1}
+.dashboard-form-title{font:700 21px Manrope;margin:0 0 16px}
+.dashboard-editor>label{display:block;min-width:0;font-size:13px;font-weight:600;line-height:1.5;margin-bottom:8px}
+.dashboard-editor .field{margin:7px 0 12px;border-radius:7px;min-width:0}
+.dashboard-editor>label:has(textarea),.dashboard-editor>label:has(input[type=url]),.dashboard-editor>label:has(input[type=tel]),.dashboard-editor>label:has(input[type=email]){grid-column:1/-1}
+.dashboard-editor>.notice{margin:8px 0 18px;border-radius:9px}
+.dashboard-editor>button{justify-self:start;margin:8px 8px 0 0}
+.profile-editor>div.notice{grid-column:1/-1}
+.profile-editor>img{max-width:130px;height:auto;object-fit:cover;border-radius:12px}
+.profile-editor>label:has(textarea){grid-column:1/-1}
+.profile-editor>div[style*="display: flex"]{grid-column:1/-1}
+.portfolio-editor{max-width:850px}
+.portfolio-editor>label:has(input[type=url]),.portfolio-editor>label:has(textarea){grid-column:1/-1}
+.service-editor{max-width:850px}
+.dashboard-rate-fields{background:#f0f2e9;border:1px solid #e1e5d9;border-radius:10px;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:6px 0 12px}
+.dashboard-rate-fields h3{grid-column:1/-1;margin:0 0 12px;font:700 17px Manrope}
+.dashboard-rate-fields label{min-width:0;font-size:13px;font-weight:600}
+.dashboard-rate-fields .field{margin:7px 0 10px;border-radius:7px}
+.dashboard-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.dashboard-work-card{min-width:0;min-height:0;background:#fffdfa;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:9px}
+.dashboard-work-card>img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.dashboard-work-card>b{font:700 18px Manrope;overflow-wrap:anywhere}
+.dashboard-work-card>p{line-height:1.6;overflow-wrap:anywhere}
+.dashboard-work-card .btn{margin-top:5px}
+.dashboard-work-card>div{width:100%;flex-wrap:wrap}
+.service-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.service-list .dashboard-work-card>span{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--olive)}
+.dashboard-editor .field:focus{outline:2px solid #9aaa96;outline-offset:1px}
+.dashboard-editor input:disabled,.dashboard-editor textarea:disabled,.dashboard-editor select:disabled{background:#f1f0eb;color:#777;cursor:not-allowed}
+@media(max-width:800px){.dashboard-work-grid,.service-list{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-editor{padding:20px}}
+@media(max-width:600px){
+ .directory{padding:36px 0}
+ .directory h1{font-size:36px;letter-spacing:-1.8px}
+ .directory>.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .directory>.actions .btn{justify-content:center;padding:12px 8px;font-size:12px;min-width:0}
+ .dashboard-tab-heading h2{font-size:30px}
+ .dashboard-editor{grid-template-columns:minmax(0,1fr);padding:16px;gap:0}
+ .dashboard-editor>label,.dashboard-editor>label:has(textarea),.dashboard-editor>label:has(input[type=url]),.dashboard-editor>label:has(input[type=tel]),.dashboard-editor>label:has(input[type=email]){grid-column:1}
+ .dashboard-rate-fields{grid-template-columns:minmax(0,1fr);padding:13px}
+ .dashboard-rate-fields h3{grid-column:1}
+ .dashboard-work-grid,.service-list{grid-template-columns:minmax(0,1fr)}
+ .dashboard-work-card{padding:16px}
+ .dashboard-editor>button{width:100%;justify-content:center;margin:7px 0 0}
+ .dashboard-tip{padding:14px;gap:10px}
+ .dashboard-editor .notice{overflow-wrap:anywhere}
+}
