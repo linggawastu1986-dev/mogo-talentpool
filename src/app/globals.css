@@ -341,3 +341,8 @@ input,select,textarea{font-size:16px}button,.btn{min-height:42px}
 .directory-skills .pill{overflow-wrap:normal;word-break:normal;hyphens:none}
 @media(max-width:800px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.people{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Directory skill labels: compact two-word chips with a clear gap before profile action */
+.directory-skills .pill{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:42px;display:flex;align-items:center;justify-content:center;padding:8px 10px}
+.people>.person>.directory-view{margin-top:14px;padding-top:18px}
