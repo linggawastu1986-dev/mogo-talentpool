@@ -23,11 +23,11 @@ export default function Profile(){
  if(user){const {data:admin}=await supabase.rpc("is_mogo_admin");isAdmin=admin===true;}
  const query=supabase.from("profiles").select("id,slug,full_name,status,is_published,admin_review_note,headline,bio,location,skills,avatar_url,years_experience,website_url,linkedin_url,contact_whatsapp,contact_email,work_availability,is_super_member,super_member_until,is_available,created_at").eq("slug",slug);
  const {data,error:profileError}=await query.maybeSingle();
- if(!live)return;if(profileError){setError(profileError.message);setLoading(false);return}if(!data){setLoading(false);return}const owner=user?.id===data.id;if(owner)setIsOwner(true);if(!isAdmin&&!owner&&(data.status!=="verified"||!data.is_published)){setLoading(false);return}setP(data as P);if(!isAdmin)void supabase.from("mogo_analytics_events").insert({event_type:"profile_click",profile_id:data.id}).then(({error})=>{if(error)console.error("MOGO profile analytics:",error.message)});
+ if(!live)return;if(profileError){setError(profileError.message);setLoading(false);return}if(!data){setLoading(false);return}const owner=user?.id===data.id;if(owner)setIsOwner(true);if(!isAdmin&&!owner&&(data.status!=="verified"||!data.is_published)){setLoading(false);return}setP(data as P);if(!isAdmin&&!owner&&data.status==="verified"&&data.is_published)void supabase.from("mogo_analytics_events").insert({event_type:"profile_click",profile_id:data.id}).then(({error})=>{if(error)console.error("MOGO profile analytics:",error.message)});
  const [s,r,w,cl]=await Promise.all([
-  supabase.from("services").select("id,title,description,delivery_type,is_active").eq("profile_id",data.id).eq("is_active",true).order("created_at"),
-  supabase.from("rate_cards").select("id,service_id,label,amount,currency,billing_unit,notes,is_public").eq("profile_id",data.id).eq("is_public",true).order("created_at"),
-  supabase.from("portfolio_items").select("id,title,description,project_url,cover_image_url,role,skills").eq("profile_id",data.id).eq("is_published",true).order("sort_order"),
+  supabase.from("services").select("id,title,description,delivery_type,is_active").eq("profile_id",data.id).order("created_at").then(result=>owner||isAdmin?result:{...result,data:(result.data||[]).filter(x=>x.is_active)}),
+  supabase.from("rate_cards").select("id,service_id,label,amount,currency,billing_unit,notes,is_public").eq("profile_id",data.id).order("created_at").then(result=>owner||isAdmin?result:{...result,data:(result.data||[]).filter(x=>x.is_public)}),
+  supabase.from("portfolio_items").select("id,title,description,project_url,cover_image_url,role,skills").eq("profile_id",data.id).order("sort_order").then(result=>owner||isAdmin?result:{...result,data:(result.data||[]).filter(x=>x.is_published)}),
   supabase.from("profile_clients").select("id,company_name,sort_order").eq("profile_id",data.id).order("sort_order").order("created_at")
  ]);
  if(!live)return;setServices((s.data||[]) as Service[]);setRates((r.data||[]) as Rate[]);setWorks((w.data||[]) as Work[]);setClients((cl.data||[]) as Client[]);setLoading(false)
