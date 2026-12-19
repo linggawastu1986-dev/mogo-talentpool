@@ -10,6 +10,7 @@ const allowedHost=(host:string)=>{
   h==="dropboxusercontent.com"||h.endsWith(".dropboxusercontent.com")||
   h==="googleusercontent.com"||h.endsWith(".googleusercontent.com")||
   h==="hirqtwapdbosdkklrhsd.supabase.co"||
+  h==="media.licdn.com"||h==="media-exp1.licdn.com"||h==="media-exp2.licdn.com"||h==="media-exp3.licdn.com"||h==="media-exp4.licdn.com"||
   h==="res.cloudinary.com"||h==="images.unsplash.com";
 };
 
