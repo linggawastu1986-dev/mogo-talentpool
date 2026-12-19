@@ -65,8 +65,20 @@ export default function ProfileCardPage(){
   const skillBottom=chipY+27;
   let clientBottom=photoY+photoH;
   if(showClients&&clients.length){
-   if(square||story){const cy=photoY+photoH+45;ctx.fillStyle=dark;ctx.font="700 19px Arial";ctx.fillText("TRUSTED COLLABORATIONS",photoX,cy);ctx.fillStyle=muted;ctx.font="12px Arial";ctx.fillText("PENGALAMAN BERSAMA BRAND & ORGANISASI",photoX,cy+20);let cx=photoX,ly=cy+49;for(const client of clients.slice(0,square?6:8)){ctx.font="700 14px Arial";const chipW=Math.min(photoW,Math.max(90,ctx.measureText(client.company_name).width+24));if(cx+chipW>photoX+photoW){cx=photoX;ly+=39}ctx.fillStyle="#fff";rounded(ctx,cx,ly-20,chipW,30,8);ctx.fill();ctx.strokeStyle=rule;ctx.stroke();ctx.fillStyle=dark;ctx.fillText(client.company_name.slice(0,26),cx+11,ly);cx+=chipW+7}clientBottom=ly+22}
-   else {const cy=photoY+photoH+42;ctx.fillStyle=dark;ctx.font="700 20px Arial";ctx.fillText("TRUSTED COLLABORATIONS",photoX,cy);ctx.fillStyle=muted;ctx.font="12px Arial";ctx.fillText("PENGALAMAN BERSAMA BRAND & ORGANISASI",photoX,cy+20);let cx=photoX,ly=cy+49;for(const client of clients.slice(0,8)){ctx.font="700 14px Arial";const chipW=Math.min(photoW,Math.max(95,ctx.measureText(client.company_name).width+25));if(cx+chipW>photoX+photoW){cx=photoX;ly+=38}ctx.fillStyle="#fff";rounded(ctx,cx,ly-20,chipW,29,8);ctx.fill();ctx.strokeStyle=rule;ctx.stroke();ctx.fillStyle=dark;ctx.fillText(client.company_name.slice(0,27),cx+11,ly);cx+=chipW+7}clientBottom=ly+22}
+   const cy=photoY+photoH+42;
+   ctx.fillStyle=dark;ctx.font="700 20px Arial";ctx.fillText("TRUSTED COLLABORATIONS",photoX,cy);
+   ctx.fillStyle=muted;ctx.font="12px Arial";ctx.fillText("PENGALAMAN BERSAMA BRAND & ORGANISASI",photoX,cy+20);
+   const cols=2,gap=10,chipW=(photoW-gap)/cols,chipH=40,startY=cy+34;
+   const visible=clients.slice(0,6);
+   visible.forEach((client,index)=>{
+    const col=index%cols,row=Math.floor(index/cols),x=photoX+col*(chipW+gap),y=startY+row*(chipH+9);
+    ctx.fillStyle="#fff";rounded(ctx,x,y,chipW,chipH,11);ctx.fill();
+    ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle=dark;ctx.font="700 14px Arial";ctx.textAlign="center";
+    let label=client.company_name;while(ctx.measureText(label).width>chipW-18&&label.length>8)label=label.slice(0,-2)+"…";
+    ctx.fillText(label,x+chipW/2,y+25);ctx.textAlign="left";
+   });
+   clientBottom=startY+Math.ceil(visible.length/cols)*(chipH+9);
   }
   let servicesBottom=skillBottom;
   if(showRates&&selectedServices.length){
