@@ -86,7 +86,6 @@ export default function ProfileCardPage(){
   ctx.fillStyle=dark;ctx.font="14px Arial";ctx.fillText("mogotalent.online/talent/"+profile.slug,photoX,height-24);
  };
  void render();return()=>{cancelled=true}},[profile,allowed,photoUrl,showRates,showClients,format,services,selectedServiceIds,rates,clients]);
- void render();return()=>{cancelled=true}},[profile,allowed,photoUrl,showRates,showClients,format,services,selectedServiceIds,rates,clients]);
  function download(){const canvas=canvasRef.current;if(!canvas||!profile)return;try{const a=document.createElement("a");a.download="mogo-profile-"+profile.slug+".jpg";a.href=canvas.toDataURL("image/jpeg",0.94);a.click();setMessage("Profile Card berhasil diunduh.")}catch{setMessage("Foto dari sumbernya tidak mengizinkan ekspor JPG. Periksa apakah sumber foto dapat diakses publik, atau minta admin memperbarui foto profil.")}}
  if(loading)return <main className="wrap section"><p>Memuat Profile Card...</p></main>;
  if(!allowed||!profile)return <main className="wrap section"><h1>Profile Card</h1><p>{message||"Akses tidak tersedia."}</p><Link className="btn alt" href="/dashboard">Kembali ke Dashboard</Link></main>;
