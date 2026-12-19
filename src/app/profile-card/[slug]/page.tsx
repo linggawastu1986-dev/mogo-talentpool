@@ -48,10 +48,10 @@ export default function ProfileCardPage(){
   if(photoUrl){try{const img=new Image();img.crossOrigin="anonymous";img.src=photoUrl;await new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=()=>reject(new Error("Foto sumber tidak dapat dimuat"))});if(cancelled)return;const scale=Math.max(photoW/img.width,photoH/img.height),sw=photoW/scale,sh=photoH/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.save();rounded(ctx,photoX,photoY,photoW,photoH,26);ctx.clip();ctx.drawImage(img,sx,sy,sw,sh,photoX,photoY,photoW,photoH);ctx.restore();loadedPhoto=true}catch{loadedPhoto=false}}
   if(!loadedPhoto){ctx.fillStyle="#e4e4df";rounded(ctx,photoX,photoY,photoW,photoH,26);ctx.fill();ctx.fillStyle="#70776f";ctx.font="700 70px Arial";ctx.textAlign="center";ctx.fillText(profile.full_name.split(/\\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase(),photoX+photoW/2,photoY+photoH/2+22);ctx.textAlign="left"}
   setPhotoReady(loadedPhoto);setPhotoError(!loadedPhoto);
-  const sigH=square?100:125,sigY=photoY+photoH-sigH;
-  ctx.save();ctx.beginPath();ctx.moveTo(photoX,sigY+18);ctx.quadraticCurveTo(photoX+90,sigY-12,photoX+185,sigY+25);ctx.lineTo(photoX+photoW,sigY+75);ctx.lineTo(photoX+photoW,sigY+sigH-18);ctx.quadraticCurveTo(photoX+photoW,sigY+sigH,photoX+photoW-22,sigY+sigH);ctx.lineTo(photoX+22,sigY+sigH);ctx.quadraticCurveTo(photoX,sigY+sigH,photoX,sigY+sigH-22);ctx.closePath();ctx.fillStyle=dark;ctx.fill();ctx.restore();
-  ctx.fillStyle="#fff";ctx.font=square?"italic 700 38px Georgia":"italic 700 46px Georgia";wrap(ctx,profile.full_name,photoX+28,sigY+(square?60:78),photoW-55,42,2);
-  ctx.strokeStyle=gold;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(photoX+photoW-155,sigY+sigH-20);ctx.quadraticCurveTo(photoX+photoW-95,sigY+sigH-39,photoX+photoW-35,sigY+sigH-23);ctx.stroke();
+  // Small brand accent only; the talent name already appears in the identity column.
+  const sigH=square?54:story?72:66,sigY=photoY+photoH-sigH;
+  ctx.save();ctx.beginPath();ctx.moveTo(photoX,sigY+5);ctx.quadraticCurveTo(photoX+photoW*.28,sigY+sigH+5,photoX+photoW*.58,sigY+sigH-2);ctx.quadraticCurveTo(photoX+photoW*.82,sigY+sigH-10,photoX+photoW,sigY+sigH-1);ctx.lineTo(photoX+photoW,sigY+sigH);ctx.lineTo(photoX,sigY+sigH);ctx.closePath();ctx.fillStyle=dark;ctx.fill();ctx.restore();
+  ctx.strokeStyle=gold;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(photoX+photoW-145,sigY+sigH-22);ctx.quadraticCurveTo(photoX+photoW-90,sigY+sigH-40,photoX+photoW-30,sigY+sigH-23);ctx.stroke();
   const rx=square?400:portrait?465:465,rw=square?620:555;
   const badgeW=192,badgeH=38;
   ctx.fillStyle=gold;rounded(ctx,rx,photoY,badgeW,badgeH,19);ctx.fill();ctx.fillStyle=dark;ctx.font="700 17px Arial";ctx.fillText("✓  VERIFIED TALENT",rx+15,photoY+25);
@@ -77,13 +77,18 @@ export default function ProfileCardPage(){
    if(selectedServices.length>shown.length){ctx.fillStyle=muted;ctx.font="13px Arial";ctx.fillText("+"+(selectedServices.length-shown.length)+" layanan lainnya tersedia di profil publik",rx+21,rowY+1)}
    servicesBottom=boxY+boxH;
   }
-  const qrH=square?106:124,qrY=square?height-qrH-34:story?height-qrH-65:height-qrH-44;
-  // Dedicated footer band: never overlays service rows or talent details.
+  const qrH=square?124:story?148:136,qrY=square?height-qrH-28:story?height-qrH-54:height-qrH-36;
+  // Collaboration CTA: QR destination is the public talent profile; no redundant URL text.
   ctx.fillStyle=dark;rounded(ctx,rx,qrY,rw,qrH,20);ctx.fill();
-  ctx.fillStyle="#fff";rounded(ctx,rx+14,qrY+12,qrH-24,qrH-24,9);ctx.fill();
-  try{const qr=new Image();qr.crossOrigin="anonymous";qr.src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent("https://mogotalent.online/talent/"+profile.slug);await new Promise<void>((resolve,reject)=>{qr.onload=()=>resolve();qr.onerror=()=>reject(new Error("QR tidak tersedia"))});if(cancelled)return;ctx.drawImage(qr,rx+20,qrY+18,qrH-36,qrH-36)}catch{}
-  ctx.fillStyle="#fff";ctx.font=square?"700 19px Arial":"700 21px Arial";ctx.fillText("Lihat profil lengkap di",rx+qrH+4,qrY+43);ctx.font=square?"700 25px Arial":"700 28px Arial";ctx.fillText("MOGO Talent",rx+qrH+4,qrY+76);ctx.fillStyle="#f5f0cf";rounded(ctx,rx+qrH+1,qrY+85,rw-qrH-20,22,11);ctx.fill();ctx.fillStyle=dark;ctx.font="12px Arial";ctx.fillText("mogotalent.online/talent/"+profile.slug,rx+qrH+12,qrY+100);
-  ctx.fillStyle=dark;ctx.font="14px Arial";ctx.fillText("mogotalent.online/talent/"+profile.slug,photoX,height-24);
+  const qrSize=qrH-28,qrX=rx+14,qrTop=qrY+14;
+  ctx.fillStyle="#fff";rounded(ctx,qrX,qrTop,qrSize,qrSize,9);ctx.fill();
+  try{const qr=new Image();qr.crossOrigin="anonymous";qr.src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent("https://mogotalent.online/talent/"+profile.slug);await new Promise<void>((resolve,reject)=>{qr.onload=()=>resolve();qr.onerror=()=>reject(new Error("QR tidak tersedia"))});if(cancelled)return;ctx.drawImage(qr,qrX+7,qrTop+7,qrSize-14,qrSize-14)}catch{}
+  const tx=qrX+qrSize+24,tw=rx+rw-tx-20;
+  ctx.strokeStyle="#6d8d7e";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(tx-12,qrY+18);ctx.lineTo(tx-12,qrY+qrH-18);ctx.stroke();
+  ctx.fillStyle="#fff";ctx.font=square?"800 25px Arial":"800 29px Arial";ctx.fillText("LET’S CONNECT.",tx,qrY+(square?39:43));
+  ctx.fillStyle=gold;rounded(ctx,tx,qrY+(square?48:55),Math.min(tw,300),square?29:34,17);ctx.fill();
+  ctx.fillStyle=dark;ctx.font=square?"700 16px Arial":"700 19px Arial";ctx.fillText("Have a project in mind?",tx+14,qrY+(square?68:78));
+  ctx.fillStyle="#fff";ctx.font=square?"14px Arial":"16px Arial";wrap(ctx,"Scan to connect and explore collaboration opportunities.",tx,qrY+(square?96:110),tw,19,2);
  };
  void render();return()=>{cancelled=true}},[profile,allowed,photoUrl,showRates,showClients,format,services,selectedServiceIds,rates,clients]);
  function download(){const canvas=canvasRef.current;if(!canvas||!profile)return;try{const a=document.createElement("a");a.download="mogo-profile-"+profile.slug+".jpg";a.href=canvas.toDataURL("image/jpeg",0.94);a.click();setMessage("Profile Card berhasil diunduh.")}catch{setMessage("Foto dari sumbernya tidak mengizinkan ekspor JPG. Periksa apakah sumber foto dapat diakses publik, atau minta admin memperbarui foto profil.")}}
