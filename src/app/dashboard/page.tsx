@@ -45,7 +45,7 @@ export default function Dashboard(){
   const name=form.full_name.trim();
   if(!name){setMessage("Nama lengkap tidak boleh kosong.");return}
   const missing=[
-   !form.headline.trim()||form.headline.trim().split(/\\s+/).filter(Boolean).length>10?"Headline / profesi (1–10 kata)":"",
+   !form.headline.trim()||form.headline.trim().split(/\s+/).filter(Boolean).length>10?"Headline / profesi (1–10 kata)":"",
    !form.location.trim()?"Lokasi":"",
    bioWords<50?"Tentang saya (minimal 50 kata)":"",
    !photoUrl?"Foto profil":"",
