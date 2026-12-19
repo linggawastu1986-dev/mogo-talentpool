@@ -36,7 +36,7 @@ export default function Dashboard(){
  async function saveMemberProfile(){
   if(!supabase||!profile||busy)return;
   const bio=form.bio.trim();
-  const bioWords=bio.split(/\\s+/).filter(Boolean).length;
+  const bioWords=bio.split(/\s+/).filter(Boolean).length;
   if(bioWords>300){setMessage("Tentang saya maksimal 300 kata. Ringkas deskripsi sebelum menyimpan.");return}
   let photoUrl:string|null=null;
   if(form.avatar_url.trim()){
