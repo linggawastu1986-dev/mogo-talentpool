@@ -28,6 +28,7 @@ export default function ProfileCardPage(){
  if(!live)return;const activeServices=(s||[]) as Service[];setServices(activeServices);setSelectedServiceIds(activeServices.map(service=>service.id));setRates((r||[]) as Rate[]);setClients((c||[]) as Client[]);setLoading(false)}void load();return()=>{live=false}},[slug,router]);
  const selectedServices=services.filter(service=>selectedServiceIds.includes(service.id));
  const photoUrl=profile?.avatar_url?imageSourceFromLink(profile.avatar_url):"";
+ const canvasPhotoUrl=photoUrl?"/api/profile-card-image?url="+encodeURIComponent(photoUrl):"";
  useEffect(()=>{if(!profile||!allowed)return;let cancelled=false;const canvas=canvasRef.current;if(!canvas)return;const ctx=canvas.getContext("2d");if(!ctx)return;
  const render=async()=>{
   const square=format==="square",story=format==="story";
@@ -45,7 +46,7 @@ export default function ProfileCardPage(){
   const photoX=58,photoY=portrait?150:story?175:145;
   const photoW=square?300:365,photoH=square?350:story?760:510;
   let loadedPhoto=false;
-  if(photoUrl){try{const img=new Image();img.crossOrigin="anonymous";img.src=photoUrl;await new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=()=>reject(new Error("Foto sumber tidak dapat dimuat"))});if(cancelled)return;const scale=Math.max(photoW/img.width,photoH/img.height),sw=photoW/scale,sh=photoH/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.save();rounded(ctx,photoX,photoY,photoW,photoH,26);ctx.clip();ctx.drawImage(img,sx,sy,sw,sh,photoX,photoY,photoW,photoH);ctx.restore();loadedPhoto=true}catch{loadedPhoto=false}}
+  if(canvasPhotoUrl){try{const img=new Image();img.crossOrigin="anonymous";img.src=canvasPhotoUrl;await new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=()=>reject(new Error("Foto sumber tidak dapat dimuat"))});if(cancelled)return;const scale=Math.max(photoW/img.width,photoH/img.height),sw=photoW/scale,sh=photoH/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.save();rounded(ctx,photoX,photoY,photoW,photoH,26);ctx.clip();ctx.drawImage(img,sx,sy,sw,sh,photoX,photoY,photoW,photoH);ctx.restore();loadedPhoto=true}catch{loadedPhoto=false}}
   if(!loadedPhoto){ctx.fillStyle="#e4e4df";rounded(ctx,photoX,photoY,photoW,photoH,26);ctx.fill();ctx.fillStyle="#70776f";ctx.font="700 70px Arial";ctx.textAlign="center";ctx.fillText(profile.full_name.split(/\\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase(),photoX+photoW/2,photoY+photoH/2+22);ctx.textAlign="left"}
   setPhotoReady(loadedPhoto);setPhotoError(!loadedPhoto);
   // Small brand accent only; the talent name already appears in the identity column.
@@ -102,7 +103,7 @@ export default function ProfileCardPage(){
   ctx.fillStyle=dark;ctx.font=square?"700 16px Arial":"700 19px Arial";ctx.fillText("Have a project in mind?",tx+14,qrY+(square?68:78));
   ctx.fillStyle="#fff";ctx.font=square?"14px Arial":"16px Arial";wrap(ctx,"Scan to connect and explore collaboration opportunities.",tx,qrY+(square?96:110),tw,19,2);
  };
- void render();return()=>{cancelled=true}},[profile,allowed,photoUrl,showRates,showClients,format,services,selectedServiceIds,rates,clients]);
+ void render();return()=>{cancelled=true}},[profile,allowed,canvasPhotoUrl,showRates,showClients,format,services,selectedServiceIds,rates,clients]);
  function download(){const canvas=canvasRef.current;if(!canvas||!profile)return;try{const a=document.createElement("a");a.download="mogo-profile-"+profile.slug+".jpg";a.href=canvas.toDataURL("image/jpeg",0.94);a.click();setMessage("Profile Card berhasil diunduh.")}catch{setMessage("Foto dari sumbernya tidak mengizinkan ekspor JPG. Periksa apakah sumber foto dapat diakses publik, atau minta admin memperbarui foto profil.")}}
  if(loading)return <main className="wrap section"><p>Memuat Profile Card...</p></main>;
  if(!allowed||!profile)return <main className="wrap section"><h1>Profile Card</h1><p>{message||"Akses tidak tersedia."}</p><Link className="btn alt" href="/dashboard">Kembali ke Dashboard</Link></main>;
