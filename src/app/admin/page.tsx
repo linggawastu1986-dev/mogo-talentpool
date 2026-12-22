@@ -14,7 +14,7 @@ export default function AdminPage(){
  async function load(){
   if(!supabase)return;
   const since=new Date(Date.now()-period*86400000).toISOString();
-  const [pr,ir,er,pay,po]=await Promise.all([
+  const [pr,ir,er,pay]=await Promise.all([
    supabase.from("profiles").select("id,slug,full_name,headline,status,location,is_published,admin_review_note,profile_review_requested_at,profile_review_due_at,unpublished_reason,avatar_url,professional_category,license_certificate_url").order("created_at",{ascending:false}),
    supabase.from("inquiries").select("id,profile_id,sender_name,sender_email,company_name,subject,message,status,created_at,profiles(full_name,headline)").order("created_at",{ascending:false}).limit(300),
    supabase.from("mogo_analytics_events").select("event_type,created_at,profile_id").gte("created_at",since).order("created_at",{ascending:true}),
