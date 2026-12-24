@@ -2,7 +2,7 @@
 import {MemberHomeLink,MemberProfileAction} from "@/components/member-nav";
 import Link from "next/link";
 import {useEffect,useMemo,useState} from "react";
-import {useParams} from "next/navigation";
+import {useParams,useRouter} from "next/navigation";
 import {supabase} from "@/lib/supabase";
 import {imageSourceFromLink} from "@/lib/image-url";
 
@@ -13,7 +13,7 @@ type Client={id:string;company_name:string;sort_order:number};
 type Work={id:string;title:string;description:string|null;project_url:string|null;cover_image_url:string|null;role:string|null;skills:string[]|null};
 const money=(amount:number|null,currency:string)=>amount===null?"Hubungi untuk tarif":new Intl.NumberFormat("id-ID",{style:"currency",currency:currency.trim(),maximumFractionDigits:0}).format(amount);
 export default function Profile(){
- const {slug}=useParams<{slug:string}>();
+ const {slug}=useParams<{slug:string}>();const router=useRouter();
  const [p,setP]=useState<P|null>(null);const [clients,setClients]=useState<Client[]>([]);const [services,setServices]=useState<Service[]>([]);const [rates,setRates]=useState<Rate[]>([]);const [works,setWorks]=useState<Work[]>([]);
  const [done,setDone]=useState(false);const [error,setError]=useState("");const [loading,setLoading]=useState(true);const [isOwner,setIsOwner]=useState(false);
  const activeServices=useMemo(()=>services.filter(s=>s.is_active),[services]);
@@ -23,7 +23,7 @@ export default function Profile(){
  if(user){const {data:admin}=await supabase.rpc("is_mogo_admin");isAdmin=admin===true;}
  const query=supabase.from("profiles").select("id,slug,full_name,status,is_published,admin_review_note,headline,bio,location,skills,avatar_url,years_experience,website_url,linkedin_url,contact_whatsapp,contact_email,work_availability,is_super_member,super_member_until,is_available,created_at").eq("slug",slug);
  const {data,error:profileError}=await query.maybeSingle();
- if(!live)return;if(profileError){setError(profileError.message);setLoading(false);return}if(!data){setLoading(false);return}const owner=user?.id===data.id;if(owner)setIsOwner(true);if(!isAdmin&&!owner&&(data.status!=="verified"||!data.is_published)){setLoading(false);return}setP(data as P);if(!isAdmin&&!owner&&data.status==="verified"&&data.is_published)void supabase.from("mogo_analytics_events").insert({event_type:"profile_click",profile_id:data.id}).then(({error})=>{if(error)console.error("MOGO profile analytics:",error.message)});
+ if(!live)return;if(profileError){setError(profileError.message);setLoading(false);return}if(!data){const {data:redirectSlug}=await supabase.rpc("resolve_profile_slug",{p_old_slug:slug});if(live&&redirectSlug){router.replace("/talent/"+redirectSlug);return}if(live)setLoading(false);return}const owner=user?.id===data.id;if(owner)setIsOwner(true);if(!isAdmin&&!owner&&(data.status!=="verified"||!data.is_published)){setLoading(false);return}setP(data as P);if(!isAdmin&&!owner&&data.status==="verified"&&data.is_published)void supabase.from("mogo_analytics_events").insert({event_type:"profile_click",profile_id:data.id}).then(({error})=>{if(error)console.error("MOGO profile analytics:",error.message)});
  const [s,r,w,cl]=await Promise.all([
   supabase.from("services").select("id,title,description,delivery_type,is_active").eq("profile_id",data.id).order("created_at").then(result=>owner||isAdmin?result:{...result,data:(result.data||[]).filter(x=>x.is_active)}),
   supabase.from("rate_cards").select("id,service_id,label,amount,currency,billing_unit,notes,is_public").eq("profile_id",data.id).order("created_at").then(result=>owner||isAdmin?result:{...result,data:(result.data||[]).filter(x=>x.is_public)}),
@@ -31,7 +31,7 @@ export default function Profile(){
   supabase.from("profile_clients").select("id,company_name,sort_order").eq("profile_id",data.id).order("sort_order").order("created_at")
  ]);
  if(!live)return;setServices((s.data||[]) as Service[]);setRates((r.data||[]) as Rate[]);setWorks((w.data||[]) as Work[]);setClients((cl.data||[]) as Client[]);setLoading(false)
- }go();return()=>{live=false}},[slug]);
+ }go();return()=>{live=false}},[slug,router]);
  async function send(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(!supabase||!p)return;setError("");const f=new FormData(e.currentTarget);const {error}=await supabase.from("inquiries").insert({profile_id:p.id,sender_name:f.get("name"),sender_email:f.get("email"),company_name:f.get("company"),subject:f.get("subject"),message:f.get("message"),status:"new"});if(!error)setDone(true);else setError("Pesan belum terkirim: "+error.message)}
  if(loading)return <main className="wrap directory"><p>Memuat profil talent...</p></main>;
  if(!p)return <main className="wrap directory"><p>Profil tidak ditemukan.</p><Link href="/talent">← Semua talent</Link>{error&&<p>{error}</p>}</main>;
